@@ -1417,41 +1417,79 @@ html body #instantCalculator :is(.calc-extra,.awan-stopover-card) input[type=rad
 })();
 </script>
 
-<section class="awan-guest-reviews wrap" id="awanGuestReviews" aria-labelledby="awanGuestReviewsTitle">
-  <div class="awan-reviews-inner">
-    <div class="awan-reviews-heading">
-      <span class="awan-reviews-eyebrow">YOUR EXPERIENCE MATTERS</span>
-      <h2 id="awanGuestReviewsTitle">Guest Reviews</h2>
-      <p>Share your Bali Quad Bike ATV Adventure experience and help other guests plan their trip.</p>
-    </div>
-    <div class="awan-reviews-summary" aria-label="Guest review rating">
-      <div class="awan-reviews-stars" aria-hidden="true"><svg class="awan-star is-empty" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></svg><svg class="awan-star is-empty" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></svg><svg class="awan-star is-empty" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></svg><svg class="awan-star is-empty" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></svg><svg class="awan-star is-empty" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></svg></div>
-      <strong id="awanReviewsSummary">Be the First to Share Your Experience</strong>
-      <p id="awanReviewsIntro">There are no guest reviews here yet. If you have joined one of our tours, you can share your feedback using the button below.</p>
-    </div>
-    <div class="awan-review-list" id="awanReviewList" aria-live="polite"></div>
-    <div class="awan-review-form-wrap" id="awanReviewFormWrap" hidden>
-      <form id="awanReviewForm" class="awan-review-form">
-        <label for="awanReviewerName">Your name</label>
-        <input id="awanReviewerName" name="name" type="text" maxlength="80" placeholder="Enter your name" required>
-        <label for="awanReviewerRating">Your rating</label>
-        <select id="awanReviewerRating" name="rating" required>
-          <option value="5">★★★★★ — Excellent</option>
-          <option value="4">★★★★☆ — Very good</option>
-          <option value="3">★★★☆☆ — Good</option>
-          <option value="2">★★☆☆☆ — Fair</option>
-          <option value="1">★☆☆☆☆ — Poor</option>
-        </select>
-        <label for="awanReviewerText">Your experience</label>
-        <textarea id="awanReviewerText" name="review" rows="4" maxlength="1200" placeholder="Tell us about your experience..." required></textarea>
-        <div class="awan-review-form-actions"><button type="submit" class="awan-review-submit">Submit Review</button><button type="button" class="awan-review-cancel" id="awanReviewCancel">Cancel</button></div>
-        <p class="awan-review-privacy">Reviews submitted here are saved in this browser on this device. They are not automatically sent to AWAN TREKKING or shared with other visitors.</p>
-      </form>
-    </div>
-    <div class="awan-review-brand"><span class="awan-review-monogram">AT</span><div><strong>AWAN TREKKING</strong><small>Guest review section</small></div></div>
-    <button type="button" class="awan-write-review" id="awanWriteReview"><svg class="awan-write-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg> WRITE A REVIEW</button>
-    <div class="awan-reviews-how"><span>HOW REVIEWS WORK</span><p>Reviews submitted here are saved in this browser on this device. They are not automatically sent to AWAN TREKKING or shared with other visitors.</p></div>
-  </div>
+<style>
+/* AWAN TREKKING — Guest Reviews slider */
+#awanGuestReviews{--gr-bg:#191A18;--gr-card:#30322D;--gr-gold:#E3B45B;--gr-cream:#F5F2E9;--gr-muted:#C9C7BF;margin:30px auto 48px;color:var(--gr-cream)}
+
+#awanGuestReviews *{box-sizing:border-box}
+
+#awanGuestReviews .gr-shell{background:var(--gr-bg);border:1px solid rgba(227,180,91,.32);border-radius:22px;padding:clamp(20px,4vw,34px);overflow:hidden}
+
+#awanGuestReviews .gr-head{text-align:center;max-width:720px;margin:0 auto 24px}
+
+#awanGuestReviews .gr-eyebrow{color:var(--gr-gold);font-size:11px;font-weight:800;letter-spacing:2px;margin:0 0 9px}
+
+#awanGuestReviews h2{font-family:Georgia,'Times New Roman',serif;font-size:clamp(26px,4vw,36px);line-height:1.15;margin:0 0 10px;color:var(--gr-cream)}
+
+#awanGuestReviews .gr-intro{font-size:14px;line-height:1.65;color:var(--gr-muted);margin:0}
+
+#awanGuestReviews .gr-window{position:relative;max-width:760px;margin:0 auto;min-height:238px}
+
+#awanGuestReviews .gr-slide{display:none;opacity:0;transition:opacity .55s ease;background:var(--gr-card);border:1px solid rgba(227,180,91,.2);border-radius:18px;padding:clamp(20px,4vw,30px);min-height:238px}
+
+#awanGuestReviews .gr-slide.gr-active{display:flex;flex-direction:column;animation:grFadeIn .6s ease forwards}
+from{opacity:0;transform:translateY(5px)}
+to{opacity:1;transform:translateY(0)}
+
+#awanGuestReviews .gr-stars{display:flex;gap:4px;color:var(--gr-gold);font-size:20px;letter-spacing:1px;margin-bottom:15px}
+
+#awanGuestReviews .gr-review-title{font-size:18px;font-weight:800;margin:0 0 10px;color:var(--gr-cream)}
+
+#awanGuestReviews .gr-review-text{font-size:14px;line-height:1.75;color:#F5F2E9;margin:0 0 22px;overflow-wrap:anywhere;white-space:pre-wrap}
+
+#awanGuestReviews .gr-review-meta{display:flex;align-items:center;gap:12px;border-top:1px solid rgba(245,240,229,.12);padding-top:15px;margin-top:auto}
+
+#awanGuestReviews .gr-avatar{width:42px;height:42px;flex:0 0 42px;border-radius:50%;display:grid;place-items:center;background:#49483D;color:var(--gr-gold);font-weight:900}
+
+#awanGuestReviews .gr-name{font-size:13px;font-weight:800;color:var(--gr-cream);overflow-wrap:anywhere}
+
+#awanGuestReviews .gr-tour{font-size:12px;color:var(--gr-muted);margin-top:4px}
+
+#awanGuestReviews .gr-empty{align-items:center;text-align:center;justify-content:center}
+
+#awanGuestReviews .gr-empty .gr-review-text{max-width:480px;margin-bottom:16px}
+
+#awanGuestReviews .gr-controls{display:flex;align-items:center;justify-content:center;gap:9px;margin:18px 0 0;min-height:18px}
+
+#awanGuestReviews .gr-dot{border:0;padding:0;width:7px;height:7px;border-radius:99px;background:#66675F;cursor:pointer;transition:width .2s ease,background .2s ease}
+
+#awanGuestReviews .gr-dot[aria-current="true"]{width:22px;background:var(--gr-gold)}
+
+#awanGuestReviews .gr-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:22px}
+
+#awanGuestReviews .gr-btn{border:1px solid var(--gr-gold);border-radius:999px;padding:13px 20px;min-height:44px;font-size:12px;font-weight:900;letter-spacing:.4px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;transition:transform .2s ease,background .2s ease}
+
+#awanGuestReviews .gr-btn:hover{transform:translateY(-1px)}
+
+#awanGuestReviews .gr-btn-primary{background:var(--gr-gold);color:var(--gr-bg)}
+
+#awanGuestReviews .gr-btn-secondary{background:transparent;color:var(--gr-gold)}
+
+#awanGuestReviews .gr-note{font-size:11px;line-height:1.55;color:#AAA99F;text-align:center;margin:16px 0 0}
+@media(prefers-reduced-motion:reduce){#awanGuestReviews .gr-slide,#awanGuestReviews .gr-dot,#awanGuestReviews .gr-btn{animation:none!important;transition:none!important}}
+#awanGuestReviews a.gr-btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:.4em}</style>
+<section aria-labelledby="awanGuestReviewsTitle" class="wrap" id="awanGuestReviews">
+<div class="gr-shell">
+<header class="gr-head">
+<p class="gr-eyebrow">YOUR EXPERIENCE MATTERS</p>
+<h2 id="awanGuestReviewsTitle">Guest Reviews</h2>
+<p class="gr-intro">Share your experience with AWAN TREKKING and help future adventurers plan their journey.</p>
+</header>
+<div class="gr-actions">
+<a class="gr-btn gr-btn-primary" href="https://maps.app.goo.gl/84XLF4TnvhoMFqds5?g_st=ic" rel="noopener noreferrer" target="_blank"><span aria-hidden="true">✎</span> <span>Write a Google Review</span></a>
+<a class="gr-btn gr-btn-secondary" href="https://maps.app.goo.gl/akhWBcq9QMfYTgBYA?g_st=ic" rel="noopener noreferrer" target="_blank"><span>Read Our Google Reviews</span></a>
+</div>
+</div>
 </section>
 <section class="batur-location wrap" id="locationPickup" aria-labelledby="baturLocationTitle">
   <header class="batur-location-head">
@@ -1532,28 +1570,6 @@ html body #instantCalculator :is(.calc-extra,.awan-stopover-card) input[type=rad
 .awan-guest-reviews{padding:28px 0 38px;color:#F5F1E7}.awan-reviews-inner{max-width:900px;margin:0 auto;padding:clamp(22px,4vw,36px);border:1px solid rgba(227,180,91,.32);border-radius:22px;background:linear-gradient(145deg,#30322D,#242521);box-sizing:border-box}.awan-reviews-heading{text-align:center;max-width:680px;margin:0 auto 25px}.awan-reviews-eyebrow{display:block;color:#E3B45B;font-size:11px;font-weight:800;letter-spacing:2px;margin-bottom:10px}.awan-reviews-heading h2{margin:0 0 10px;font:700 clamp(27px,5vw,36px)/1.2 Georgia,'Times New Roman',serif}.awan-reviews-heading p,.awan-reviews-summary p{color:#D1CCBF;font-size:14px;line-height:1.75;margin:0}.awan-reviews-summary{text-align:center;padding:22px 18px;border-radius:15px;background:rgba(25,26,24,.28);border:1px solid rgba(245,241,231,.08)}.awan-reviews-stars{color:#E3B45B;letter-spacing:5px;font-size:27px;margin-bottom:9px}.awan-reviews-summary strong{display:block;font-size:16px;margin-bottom:8px}.awan-review-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}.awan-review-item{padding:16px;border:1px solid rgba(227,180,91,.24);border-radius:13px;background:rgba(25,26,24,.25);min-width:0}.awan-review-item-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px}.awan-review-item strong{font-size:14px}.awan-review-item-stars{color:#E3B45B;letter-spacing:1px;white-space:nowrap}.awan-review-item p{margin:0;color:#D1CCBF;font-size:13px;line-height:1.7;overflow-wrap:anywhere}.awan-review-date{display:block;color:#AAA596;font-size:10px;margin-top:10px}.awan-review-brand{display:flex;align-items:center;justify-content:center;gap:11px;margin:22px auto 16px}.awan-review-monogram{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#E3B45B;color:#191A18;font-weight:900;font-size:13px}.awan-review-brand strong,.awan-review-brand small{display:block}.awan-review-brand strong{font-size:12px;letter-spacing:1px}.awan-review-brand small{margin-top:3px;color:#BDB7A9;font-size:11px}.awan-write-review,.awan-review-submit{display:flex;align-items:center;justify-content:center;gap:9px;margin:0 auto;padding:13px 22px;border:0;border-radius:999px;background:#E3B45B;color:#191A18;font-size:12px;font-weight:900;letter-spacing:.5px;cursor:pointer}.awan-reviews-stars{display:flex;justify-content:center;gap:6px;letter-spacing:0;font-size:0}.awan-star{width:26px;height:26px;fill:#E3B45B;stroke:#E3B45B;stroke-width:1.6;stroke-linejoin:round}.awan-star.is-empty{fill:none}.awan-review-item-stars{display:inline-flex;gap:2px;letter-spacing:0}.awan-review-item-stars .awan-star{width:15px;height:15px;stroke-width:1.8}.awan-write-icon{width:16px;height:16px;flex:0 0 16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .awan-write-review:hover,.awan-review-submit:hover{background:#F0C875}.awan-reviews-how{max-width:570px;text-align:center;margin:23px auto 0}.awan-reviews-how span{color:#E3B45B;font-size:10px;font-weight:900;letter-spacing:1.8px}.awan-reviews-how p,.awan-review-privacy{margin:7px 0 0;color:#BDB7A9;font-size:11px;line-height:1.65}.awan-review-form-wrap{margin-top:16px}.awan-review-form{max-width:620px;margin:0 auto;padding:20px;border-radius:15px;background:rgba(25,26,24,.35);border:1px solid rgba(227,180,91,.25)}.awan-review-form label{display:block;margin:13px 0 7px;color:#F5F1E7;font-size:12px;font-weight:700}.awan-review-form label:first-child{margin-top:0}.awan-review-form input,.awan-review-form select,.awan-review-form textarea{width:100%;box-sizing:border-box;padding:12px;border-radius:9px;border:1px solid rgba(245,241,231,.2);background:#20211e;color:#F5F1E7;font:inherit;font-size:13px}.awan-review-form textarea{resize:vertical}.awan-review-form input:focus,.awan-review-form select:focus,.awan-review-form textarea:focus{outline:2px solid #E3B45B;outline-offset:1px}.awan-review-form-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px}.awan-review-submit{margin:0}.awan-review-cancel{padding:12px 20px;border-radius:999px;border:1px solid rgba(245,241,231,.25);background:transparent;color:#F5F1E7;font-weight:700;cursor:pointer}.awan-review-privacy{text-align:center;margin-top:13px}.awan-review-list:empty{display:none}@media(max-width:600px){.awan-guest-reviews{padding:20px 14px 28px}.awan-reviews-inner{border-radius:17px}.awan-review-list{grid-template-columns:1fr}.awan-review-item-head{align-items:flex-start;flex-direction:column;gap:4px}.awan-review-form{padding:16px}}
 </style>
-<script>
-(function(){
-  const storageKey='awanATVGuestReviewsV1';
-  const formWrap=document.getElementById('awanReviewFormWrap');
-  const form=document.getElementById('awanReviewForm');
-  const writeButton=document.getElementById('awanWriteReview');
-  const cancelButton=document.getElementById('awanReviewCancel');
-  const list=document.getElementById('awanReviewList');
-  const summary=document.getElementById('awanReviewsSummary');
-  const intro=document.getElementById('awanReviewsIntro');
-  const stars=document.querySelector('.awan-reviews-stars');
-  if(!formWrap||!form||!writeButton||!cancelButton||!list)return;
-  function readReviews(){try{const data=JSON.parse(localStorage.getItem(storageKey)||'[]');return Array.isArray(data)?data:[]}catch(e){return[]}}
-  function starsSvg(n){var h='';for(var i=1;i<=5;i++){h+='<svg class="awan-star'+(i<=n?'':' is-empty')+'" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></svg>';}return h} function render(){const reviews=readReviews();list.replaceChildren();if(!reviews.length){summary.textContent='Be the First to Share Your Experience';intro.hidden=false;stars.innerHTML=starsSvg(0);return}intro.hidden=true;const average=reviews.reduce((sum,r)=>sum+Number(r.rating||0),0)/reviews.length;summary.textContent=average.toFixed(1)+' / 5 · '+reviews.length+' '+(reviews.length===1?'local review':'local reviews');stars.innerHTML=starsSvg(Math.round(average));reviews.slice().reverse().forEach(function(r){const card=document.createElement('article');card.className='awan-review-item';const head=document.createElement('div');head.className='awan-review-item-head';const name=document.createElement('strong');name.textContent=r.name;const rating=document.createElement('span');rating.className='awan-review-item-stars';rating.innerHTML=starsSvg(Number(r.rating));head.append(name,rating);const body=document.createElement('p');body.textContent=r.review;const date=document.createElement('small');date.className='awan-review-date';date.textContent=r.date;card.append(head,body,date);list.append(card)})}
-  writeButton.addEventListener('click',function(){formWrap.hidden=!formWrap.hidden;if(!formWrap.hidden){formWrap.scrollIntoView({behavior:'smooth',block:'nearest'});document.getElementById('awanReviewerName').focus()}});
-  cancelButton.addEventListener('click',function(){form.reset();formWrap.hidden=true});
-  form.addEventListener('submit',function(event){event.preventDefault();const data=new FormData(form);const review={name:String(data.get('name')||'').trim(),rating:Number(data.get('rating')),review:String(data.get('review')||'').trim(),date:new Date().toLocaleDateString()};if(!review.name||!review.review||review.rating<1||review.rating>5)return;const reviews=readReviews();reviews.push(review);try{localStorage.setItem(storageKey,JSON.stringify(reviews));form.reset();formWrap.hidden=true;render()}catch(e){alert('Unable to save this review in this browser. Please check your browser storage settings.')}});
-  render();
-})();
-</script>
-
-
 <script>
 (function(){
   const viewport=document.getElementById('awanToursViewport');

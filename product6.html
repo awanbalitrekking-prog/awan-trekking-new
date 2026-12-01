@@ -1088,40 +1088,80 @@ html body > .awan-header-spacer{display:block;width:100%;height:70px;min-height:
 </script>
 
 
-<section aria-labelledby="guestReviewsTitle" class="guest-reviews-section">
-<div class="guest-reviews-heading">
-<span>YOUR EXPERIENCE MATTERS</span>
-<h3 id="guestReviewsTitle">Guest Reviews</h3>
-<p>Share your experience with AWAN TREKKING and help future adventurers plan their journey.</p>
+<style>
+/* AWAN TREKKING — Guest Reviews slider */
+#awanGuestReviews{--gr-bg:#191A18;--gr-card:#30322D;--gr-gold:#E3B45B;--gr-cream:#F5F2E9;--gr-muted:#C9C7BF;margin:30px auto 48px;color:var(--gr-cream)}
+
+#awanGuestReviews *{box-sizing:border-box}
+
+#awanGuestReviews .gr-shell{background:var(--gr-bg);border:1px solid rgba(227,180,91,.32);border-radius:22px;padding:clamp(20px,4vw,34px);overflow:hidden}
+
+#awanGuestReviews .gr-head{text-align:center;max-width:720px;margin:0 auto 24px}
+
+#awanGuestReviews .gr-eyebrow{color:var(--gr-gold);font-size:11px;font-weight:800;letter-spacing:2px;margin:0 0 9px}
+
+#awanGuestReviews h2{font-family:Georgia,'Times New Roman',serif;font-size:clamp(26px,4vw,36px);line-height:1.15;margin:0 0 10px;color:var(--gr-cream)}
+
+#awanGuestReviews .gr-intro{font-size:14px;line-height:1.65;color:var(--gr-muted);margin:0}
+
+#awanGuestReviews .gr-window{position:relative;max-width:760px;margin:0 auto;min-height:238px}
+
+#awanGuestReviews .gr-slide{display:none;opacity:0;transition:opacity .55s ease;background:var(--gr-card);border:1px solid rgba(227,180,91,.2);border-radius:18px;padding:clamp(20px,4vw,30px);min-height:238px}
+
+#awanGuestReviews .gr-slide.gr-active{display:flex;flex-direction:column;animation:grFadeIn .6s ease forwards}
+from{opacity:0;transform:translateY(5px)}
+to{opacity:1;transform:translateY(0)}
+
+#awanGuestReviews .gr-stars{display:flex;gap:4px;color:var(--gr-gold);font-size:20px;letter-spacing:1px;margin-bottom:15px}
+
+#awanGuestReviews .gr-review-title{font-size:18px;font-weight:800;margin:0 0 10px;color:var(--gr-cream)}
+
+#awanGuestReviews .gr-review-text{font-size:14px;line-height:1.75;color:#F5F2E9;margin:0 0 22px;overflow-wrap:anywhere;white-space:pre-wrap}
+
+#awanGuestReviews .gr-review-meta{display:flex;align-items:center;gap:12px;border-top:1px solid rgba(245,240,229,.12);padding-top:15px;margin-top:auto}
+
+#awanGuestReviews .gr-avatar{width:42px;height:42px;flex:0 0 42px;border-radius:50%;display:grid;place-items:center;background:#49483D;color:var(--gr-gold);font-weight:900}
+
+#awanGuestReviews .gr-name{font-size:13px;font-weight:800;color:var(--gr-cream);overflow-wrap:anywhere}
+
+#awanGuestReviews .gr-tour{font-size:12px;color:var(--gr-muted);margin-top:4px}
+
+#awanGuestReviews .gr-empty{align-items:center;text-align:center;justify-content:center}
+
+#awanGuestReviews .gr-empty .gr-review-text{max-width:480px;margin-bottom:16px}
+
+#awanGuestReviews .gr-controls{display:flex;align-items:center;justify-content:center;gap:9px;margin:18px 0 0;min-height:18px}
+
+#awanGuestReviews .gr-dot{border:0;padding:0;width:7px;height:7px;border-radius:99px;background:#66675F;cursor:pointer;transition:width .2s ease,background .2s ease}
+
+#awanGuestReviews .gr-dot[aria-current="true"]{width:22px;background:var(--gr-gold)}
+
+#awanGuestReviews .gr-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:22px}
+
+#awanGuestReviews .gr-btn{border:1px solid var(--gr-gold);border-radius:999px;padding:13px 20px;min-height:44px;font-size:12px;font-weight:900;letter-spacing:.4px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;transition:transform .2s ease,background .2s ease}
+
+#awanGuestReviews .gr-btn:hover{transform:translateY(-1px)}
+
+#awanGuestReviews .gr-btn-primary{background:var(--gr-gold);color:var(--gr-bg)}
+
+#awanGuestReviews .gr-btn-secondary{background:transparent;color:var(--gr-gold)}
+
+#awanGuestReviews .gr-note{font-size:11px;line-height:1.55;color:#AAA99F;text-align:center;margin:16px 0 0}
+@media(prefers-reduced-motion:reduce){#awanGuestReviews .gr-slide,#awanGuestReviews .gr-dot,#awanGuestReviews .gr-btn{animation:none!important;transition:none!important}}
+#awanGuestReviews a.gr-btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:.4em}</style>
+<style>#awanGuestReviews{max-width:1160px;margin-left:auto;margin-right:auto;box-sizing:border-box;padding-left:16px;padding-right:16px}</style>
+<section aria-labelledby="awanGuestReviewsTitle" class="wrap" id="awanGuestReviews">
+<div class="gr-shell">
+<header class="gr-head">
+<p class="gr-eyebrow">YOUR EXPERIENCE MATTERS</p>
+<h2 id="awanGuestReviewsTitle">Guest Reviews</h2>
+<p class="gr-intro">Share your experience with AWAN TREKKING and help future adventurers plan their journey.</p>
+</header>
+<div class="gr-actions">
+<a class="gr-btn gr-btn-primary" href="https://maps.app.goo.gl/84XLF4TnvhoMFqds5?g_st=ic" rel="noopener noreferrer" target="_blank"><span aria-hidden="true">✎</span> <span>Write a Google Review</span></a>
+<a class="gr-btn gr-btn-secondary" href="https://maps.app.goo.gl/akhWBcq9QMfYTgBYA?g_st=ic" rel="noopener noreferrer" target="_blank"><span>Read Our Google Reviews</span></a>
 </div>
-<div class="guest-reviews-panel" id="guestReviewsPanel">
-<div aria-label="Five star rating" class="guest-reviews-stars"><svg aria-hidden="true" class="svg-icon star-icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="18"><path d="m12 2.8 2.8 5.7 6.3.9-4.55 4.45 1.08 6.28L12 17.2l-5.63 2.96 1.08-6.28L2.9 9.4l6.3-.9Z"></path></svg><svg aria-hidden="true" class="svg-icon star-icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="18"><path d="m12 2.8 2.8 5.7 6.3.9-4.55 4.45 1.08 6.28L12 17.2l-5.63 2.96 1.08-6.28L2.9 9.4l6.3-.9Z"></path></svg><svg aria-hidden="true" class="svg-icon star-icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="18"><path d="m12 2.8 2.8 5.7 6.3.9-4.55 4.45 1.08 6.28L12 17.2l-5.63 2.96 1.08-6.28L2.9 9.4l6.3-.9Z"></path></svg><svg aria-hidden="true" class="svg-icon star-icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="18"><path d="m12 2.8 2.8 5.7 6.3.9-4.55 4.45 1.08 6.28L12 17.2l-5.63 2.96 1.08-6.28L2.9 9.4l6.3-.9Z"></path></svg><svg aria-hidden="true" class="svg-icon star-icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="18"><path d="m12 2.8 2.8 5.7 6.3.9-4.55 4.45 1.08 6.28L12 17.2l-5.63 2.96 1.08-6.28L2.9 9.4l6.3-.9Z"></path></svg></div>
-<h4 id="guestReviewsStateTitle">Be the First to Share Your Experience</h4>
-<p class="guest-reviews-empty" id="guestReviewsEmpty">There are no guest reviews here yet. If you have joined one of our tours, you can share your feedback using the button below.</p>
-<div aria-live="polite" class="guest-reviews-list" id="guestReviewsList"></div>
-<div class="guest-reviews-brand">
-<span aria-hidden="true" class="guest-reviews-monogram">AT</span>
-<span><strong>AWAN TREKKING</strong><small>Guest review section</small></span>
 </div>
-<button class="guest-review-write" id="guestReviewWrite" type="button"><svg aria-hidden="true" class="svg-icon edit-icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="18"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"></path></svg> WRITE A REVIEW</button>
-<form class="guest-review-form" hidden="" id="guestReviewForm">
-<label for="guestReviewName">Your name</label>
-<input id="guestReviewName" maxlength="80" name="name" placeholder="Enter your name" required="" type="text"/>
-<label for="guestReviewRating">Your rating</label>
-<select id="guestReviewRating" name="rating" required="">
-<option selected="" value="5">5 / 5 — Excellent</option>
-<option value="4">4 / 5 — Very good</option>
-<option value="3">3 / 5 — Good</option>
-<option value="2">2 / 5 — Fair</option>
-<option value="1">1 / 5 — Poor</option>
-</select>
-<label for="guestReviewText">Your experience</label>
-<textarea id="guestReviewText" maxlength="1200" name="review" placeholder="Tell us about your experience..." required="" rows="4"></textarea>
-<div class="guest-review-form-actions"><button class="guest-review-submit" type="submit">SAVE REVIEW ON THIS DEVICE</button><button class="guest-review-cancel" id="guestReviewCancel" type="button">CANCEL</button></div>
-<p class="guest-review-form-note">Reviews are saved only in this browser on this device. They are not sent to AWAN TREKKING or displayed to visitors on other devices.</p>
-</form>
-</div>
-<div class="guest-reviews-how"><h4>HOW REVIEWS WORK</h4><p>Reviews submitted here are saved only in this browser on this device. They are not sent to AWAN TREKKING or shared with other visitors.</p></div>
 </section>
 <section aria-labelledby="pickupOptionsTitle" class="pickup-options-section">
 <div class="pickup-options-heading">
@@ -1181,44 +1221,6 @@ html body > .awan-header-spacer{display:block;width:100%;height:70px;min-height:
 .guest-reviews-panel{max-width:760px;margin:0 auto;padding:22px;border:1px solid rgba(227,180,91,.20);border-radius:16px;background:rgba(255,255,255,.025);text-align:center}.guest-reviews-stars{display:flex;justify-content:center;gap:5px;color:var(--gold,#E3B45B);margin-bottom:8px}.svg-icon{display:inline-block;flex:0 0 auto;width:18px;height:18px;vertical-align:middle}.star-icon{width:22px;height:22px}.guest-review-card-rating{display:inline-flex;gap:2px;color:var(--gold,#E3B45B);white-space:nowrap}.guest-review-card-rating .star-icon{width:14px;height:14px}.guest-reviews-panel>h4{font-size:17px;line-height:1.4;margin:0 0 9px}.guest-reviews-empty{max-width:540px;margin:0 auto 20px;color:#c8c9c1;font-size:13px;line-height:1.65}.guest-reviews-brand{display:flex;align-items:center;justify-content:center;gap:10px;margin:18px auto;text-align:left}.guest-reviews-monogram{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;border:1px solid rgba(227,180,91,.55);color:var(--gold,#E3B45B);font-size:13px;font-weight:900}.guest-reviews-brand strong,.guest-reviews-brand small{display:block}.guest-reviews-brand strong{font-size:12px;letter-spacing:1.1px}.guest-reviews-brand small{margin-top:4px;color:#aeb0a5;font-size:11px}.guest-review-write,.guest-review-submit{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:43px;padding:12px 18px;border:1px solid var(--gold,#E3B45B);border-radius:10px;background:var(--gold,#E3B45B);color:#191a18;font-size:11px;font-weight:900;letter-spacing:1px;cursor:pointer}.guest-review-write:hover,.guest-review-submit:hover{background:#E3B45B}.guest-reviews-how{max-width:760px;margin:16px auto 0;padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.025);text-align:left}.guest-reviews-how h4{margin:0 0 6px;color:var(--gold,#E3B45B);font-size:10px;letter-spacing:1.5px}.guest-reviews-how p{margin:0;color:#c8c9c1;font-size:12px;line-height:1.6}.guest-review-form{margin:20px auto 0;padding:17px;border:1px solid rgba(227,180,91,.23);border-radius:12px;text-align:left}.guest-review-form[hidden]{display:none}.guest-review-form label{display:block;margin:12px 0 6px;font-size:12px;font-weight:700;color:var(--cream,#F5F2E8)}.guest-review-form input,.guest-review-form select,.guest-review-form textarea{box-sizing:border-box;display:block;width:100%;padding:11px 12px;border:1px solid rgba(227,180,91,.28);border-radius:9px;background:#30322D;color:var(--cream,#F5F2E8);font:inherit;font-size:13px}.guest-review-form textarea{resize:vertical}.guest-review-form-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.guest-review-cancel{padding:11px 15px;border:1px solid rgba(227,180,91,.3);border-radius:9px;background:transparent;color:var(--cream,#F5F2E8);font-size:11px;font-weight:800;cursor:pointer}.guest-review-form-note{margin:12px 0 0;color:#aeb0a5;font-size:11px;line-height:1.5}.guest-review-card{padding:14px 0;border-bottom:1px solid rgba(227,180,91,.16);text-align:left}.guest-review-card:last-child{border-bottom:0}.guest-review-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.guest-review-card-name{font-size:13px;font-weight:800}.guest-review-card-rating{color:var(--gold,#E3B45B);letter-spacing:1px;font-size:13px;white-space:nowrap}.guest-review-card p{margin:8px 0 0;color:#c8c9c1;font-size:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}.guest-review-local-note{margin:14px 0 0;color:#aeb0a5;font-size:10px;line-height:1.5}
 @media(max-width:600px){.guest-reviews-section{margin-top:22px;padding:17px 13px;border-radius:17px}.guest-reviews-heading{margin-bottom:16px}.guest-reviews-heading>span{font-size:9px;letter-spacing:1.5px}.guest-reviews-heading p{font-size:12px}.guest-reviews-panel{padding:16px 12px}.guest-reviews-stars{font-size:26px}.guest-reviews-panel>h4{font-size:15px}.guest-review-write{width:100%}.guest-review-form-actions{flex-direction:column}.guest-review-submit,.guest-review-cancel{width:100%}}
 </style>
-<script>
-(()=>{
- const storageKey='awanTrekkingGuestReviewsLocalV1';
- const list=document.getElementById('guestReviewsList');
- const empty=document.getElementById('guestReviewsEmpty');
- const stateTitle=document.getElementById('guestReviewsStateTitle');
- const form=document.getElementById('guestReviewForm');
- const write=document.getElementById('guestReviewWrite');
- const cancel=document.getElementById('guestReviewCancel');
- if(!list||!form||!write)return;
- const load=()=>{try{const v=JSON.parse(localStorage.getItem(storageKey)||'[]');return Array.isArray(v)?v:[]}catch(e){return []}};
- const render=()=>{
-  const reviews=load(); list.replaceChildren();
-  empty.hidden=reviews.length>0; stateTitle.textContent=reviews.length?'Thank You for Sharing Your Experience':'Be the First to Share Your Experience';
-  reviews.slice().reverse().forEach(r=>{
-   const card=document.createElement('article');card.className='guest-review-card';
-   const head=document.createElement('div');head.className='guest-review-card-head';
-   const name=document.createElement('span');name.className='guest-review-card-name';name.textContent=r.name;
-   const rating=document.createElement('span');rating.className='guest-review-card-rating';rating.setAttribute('aria-label',r.rating+' out of 5 stars');for(let i=0;i<5;i++){const starSvg=document.createElementNS('http://www.w3.org/2000/svg','svg');starSvg.setAttribute('viewBox','0 0 24 24');starSvg.setAttribute('aria-hidden','true');starSvg.classList.add('svg-icon','star-icon');const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d','m12 2.8 2.8 5.7 6.3.9-4.55 4.45 1.08 6.28L12 17.2l-5.63 2.96 1.08-6.28L2.9 9.4l6.3-.9Z');if(i<r.rating)starSvg.setAttribute('fill','currentColor');else starSvg.setAttribute('fill','none');starSvg.append(path);rating.append(starSvg);}
-   const body=document.createElement('p');body.textContent=r.review;
-   head.append(name,rating);card.append(head,body);list.append(card);
-  });
-  if(reviews.length){const note=document.createElement('p');note.className='guest-review-local-note';note.textContent='These reviews are saved only in this browser on this device and are not shared with other visitors.';list.append(note)}
- };
- write.addEventListener('click',()=>{form.hidden=!form.hidden;if(!form.hidden)document.getElementById('guestReviewName').focus()});
- cancel.addEventListener('click',()=>{form.reset();form.hidden=true});
- form.addEventListener('submit',e=>{
-  e.preventDefault();
-  const name=document.getElementById('guestReviewName').value.trim();
-  const rating=Number(document.getElementById('guestReviewRating').value);
-  const review=document.getElementById('guestReviewText').value.trim();
-  if(!name||!review||rating<1||rating>5)return;
-  try{const reviews=load();reviews.push({name,rating,review,createdAt:new Date().toISOString()});localStorage.setItem(storageKey,JSON.stringify(reviews));form.reset();form.hidden=true;render()}
-  catch(err){alert('This browser could not save the review. Please check your device storage settings and try again.')}
- });
- render();
-})();
-</script>
 <section aria-labelledby="jeepCtaTitle" class="jeep-booking-cta">
 <div class="jeep-booking-cta-inner">
 <p class="jeep-booking-cta-eyebrow">YOUR BALI ADVENTURE STARTS HERE</p>
@@ -1601,7 +1603,7 @@ html body > .awan-header-spacer{display:block;width:100%;height:70px;min-height:
   // Add stopover selector once, before the optional activity section.
   if(!$('#awanStopoverSection')){
    const section=document.createElement('section');section.id='awanStopoverSection';section.className='awan-stopover-section';
-   section.innerHTML='<h3>KUNJUNGAN PERHENTIAN GRATIS <span class="calc-optional-badge">OPSIONAL</span></h3><p class="awan-note">Pilih maksimal satu kunjungan perhentian tanpa biaya tambahan.</p><div class="awan-stopover-grid"><label class="awan-stopover-card"><input type="radio" name="awanFreeStopover" value="Tanpa perhentian" checked><span class="awan-stopover-copy"><strong>Tanpa Perhentian</strong><small>Tidak ada perhentian tambahan</small></span></label><label class="awan-stopover-card"><input type="radio" name="awanFreeStopover" value="Coffee Plantation"><img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=700&q=75" alt="Coffee Plantation" loading="lazy"><span class="awan-stopover-copy"><strong>Coffee Plantation</strong><small>GRATIS</small></span></label><label class="awan-stopover-card"><input type="radio" name="awanFreeStopover" value="Tegallalang Rice Terrace"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=700&q=75" alt="Tegallalang Rice Terrace" loading="lazy"><span class="awan-stopover-copy"><strong>Tegallalang Rice Terrace</strong><small>GRATIS</small></span></label></div><div class="calc-stop-notice"><strong>ⓘ Perhentian ini gratis. Anda dapat memilih satu atau melewatinya.</strong><span>Pembelian pribadi dan tiket masuk (jika ada) tidak termasuk.</span></div>';
+   section.innerHTML='<h3>KUNJUNGAN PERHENTIAN GRATIS <span class="calc-optional-badge">OPSIONAL</span></h3><p class="awan-note">Pilih maksimal satu kunjungan perhentian tanpa biaya tambahan.</p><div class="awan-stopover-grid"><label class="awan-stopover-card"><input type="radio" name="awanFreeStopover" value="Tanpa perhentian" checked><span class="awan-stopover-copy"><strong>Tanpa Perhentian</strong><small>Tidak ada perhentian tambahan</small></span></label><label class="awan-stopover-card"><input type="radio" name="awanFreeStopover" value="Coffee Plantation"><img src="images/guests-relaxing-in-a-lush-tropical-coffee-plantation-setting.webp" alt="Coffee Plantation" loading="lazy"><span class="awan-stopover-copy"><strong>Coffee Plantation</strong><small>GRATIS</small></span></label><label class="awan-stopover-card"><input type="radio" name="awanFreeStopover" value="Tegallalang Rice Terrace"><img src="images/guest-walking-through-lush-tegallalang-rice-terraces-in-warm-mor.webp" alt="Tegallalang Rice Terrace" loading="lazy"><span class="awan-stopover-copy"><strong>Tegallalang Rice Terrace</strong><small>GRATIS</small></span></label></div><div class="calc-stop-notice"><strong>ⓘ Perhentian ini gratis. Anda dapat memilih satu atau melewatinya.</strong><span>Pembelian pribadi dan tiket masuk (jika ada) tidak termasuk.</span></div>';
    section.hidden=((document.querySelector('input[name="calcTransfer"]:checked')||{}).value!=='hotel');
    activityRoot.parentElement.insertBefore(section,activityRoot);
   }
@@ -2305,6 +2307,8 @@ html body #instantCalculator .calc-step[data-step="2"] .p1-booking-form{margin-b
 ["EXPLORE MORE OF BALI", "EXPLORE MORE OF BALI", "DÉCOUVREZ DAVANTAGE BALI", "ENTDECKEN SIE MEHR VON BALI", "SCOPRI DI PIÙ DI BALI", "ОТКРОЙТЕ ДЛЯ СЕБЯ БОЛЬШЕ БАЛИ"],
 ["OTHER TOUR PACKAGES", "OTHER TOUR PACKAGES", "AUTRES FORFAITS", "WEITERE TOURPAKETE", "ALTRI PACCHETTI TOUR", "ДРУГИЕ ТУРЫ"],
 ["Make your Bali adventure even more memorable. Explore our other experiences and contact our team for package details and availability.", "Make your Bali adventure even more memorable. Explore our other experiences and contact our team for package details and availability.", "Rendez votre aventure à Bali encore plus mémorable. Découvrez nos autres expériences et contactez-nous pour les détails et disponibilités.", "Machen Sie Ihr Bali-Abenteuer noch unvergesslicher. Entdecken Sie weitere Erlebnisse und kontaktieren Sie uns für Details und Verfügbarkeit.", "Rendi la tua avventura a Bali ancora più memorabile. Scopri le altre esperienze e contattaci per dettagli e disponibilità.", "Сделайте своё путешествие по Бали ещё ярче. Изучите другие впечатления и свяжитесь с нами для уточнения деталей и наличия мест."],
+["Write a Google Review","Tulis Ulasan Google","Écrire un avis Google","Google-Bewertung schreiben","Scrivi una recensione su Google","Написать отзыв в Google"],
+["Read Our Google Reviews","Baca Ulasan Google Kami","Lire nos avis Google","Unsere Google-Bewertungen lesen","Leggi le nostre recensioni Google","Читать наши отзывы в Google"],
 ["YOUR EXPERIENCE MATTERS", "YOUR EXPERIENCE MATTERS", "VOTRE AVIS COMPTE", "IHRE ERFAHRUNG ZÄHLT", "LA TUA ESPERIENZA CONTA", "ВАШИ ВПЕЧАТЛЕНИЯ ВАЖНЫ"],
 ["GUEST REVIEWS", "GUEST REVIEWS", "AVIS DES CLIENTS", "GÄSTEBEWERTUNGEN", "RECENSIONI DEGLI OSPITI", "ОТЗЫВЫ ГОСТЕЙ"],
 ["Share your experience with AWAN TREKKING and help future adventurers plan their Mount Batur Sunrise Jeep Tour.", "Share your experience with AWAN TREKKING and help future adventurers plan their Mount Batur Sunrise Jeep Tour.", "Partagez votre expérience avec AWAN TREKKING pour aider d’autres voyageurs à préparer leur tour en Jeep au lever du soleil.", "Teilen Sie Ihre Erfahrung mit AWAN TREKKING und helfen Sie anderen Gästen bei der Planung ihrer Jeep-Tour zum Sonnenaufgang.", "Condividi la tua esperienza con AWAN TREKKING e aiuta altri viaggiatori a pianificare il tour in Jeep all’alba.", "Поделитесь впечатлениями об AWAN TREKKING и помогите другим путешественникам спланировать джип-тур на рассвете."],

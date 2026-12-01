@@ -599,71 +599,6 @@
 @media(max-width:560px){#awanGuestReviews .gr-window{min-height:260px}#awanGuestReviews .gr-slide{min-height:260px;padding:20px}#awanGuestReviews .gr-actions{flex-direction:column}#awanGuestReviews .gr-btn{width:100%}#awanReviewModal .gr-form{grid-template-columns:1fr}#awanReviewModal .gr-field-full,#awanReviewModal .gr-submit,#awanReviewModal .gr-privacy,#awanReviewModal .gr-form-status{grid-column:auto}}
 @media(prefers-reduced-motion:reduce){#awanGuestReviews .gr-slide,#awanGuestReviews .gr-dot,#awanGuestReviews .gr-btn{animation:none!important;transition:none!important}}
 </style>
-<div aria-hidden="true" aria-labelledby="awanReviewFormTitle" aria-modal="true" id="awanReviewModal" role="dialog">
-<div class="gr-modal">
-<div class="gr-modal-head"><div><h3 id="awanReviewFormTitle">Write a Review</h3><p class="gr-modal-sub">Tell us about a tour you have actually experienced.</p></div><button aria-label="Close review form" class="gr-close" id="awanReviewCloseBtn" type="button">×</button></div>
-<form class="gr-form" id="awanReviewForm">
-<div class="gr-field"><label for="awanReviewName">Your name *</label><input autocomplete="name" id="awanReviewName" maxlength="60" name="name" placeholder="Your name" required=""/></div>
-<div class="gr-field"><label for="awanReviewTour">Tour package *</label><select id="awanReviewTour" name="tour" required=""><option value="Mount Batur Sunrise Trekking">Mount Batur Sunrise Trekking</option><option value="Mount Batur Jeep Sunrise">Mount Batur Jeep Sunrise</option><option value="ATV Adventure">ATV Adventure</option><option value="White Water Rafting">White Water Rafting</option><option value="Waterfall &amp; Nature Tour">Waterfall &amp; Nature Tour</option><option value="Other Tour">Other Tour</option></select></div>
-<div class="gr-field gr-field-full"><label>Your rating *</label><div aria-label="Choose a rating from one to five stars" class="gr-rating" id="awanReviewRating" role="group"><button aria-label="1 star" aria-pressed="false" class="gr-star" data-rating="1" type="button">★</button><button aria-label="2 stars" aria-pressed="false" class="gr-star" data-rating="2" type="button">★</button><button aria-label="3 stars" aria-pressed="false" class="gr-star" data-rating="3" type="button">★</button><button aria-label="4 stars" aria-pressed="false" class="gr-star" data-rating="4" type="button">★</button><button aria-label="5 stars" aria-pressed="true" class="gr-star" data-rating="5" type="button">★</button></div><input id="awanReviewRatingValue" name="rating" type="hidden" value="5"/></div>
-<div class="gr-field gr-field-full"><label for="awanReviewText">Your review *</label><textarea id="awanReviewText" maxlength="1200" name="review" placeholder="What did you enjoy? How was your guide or tour experience?" required="" rows="5"></textarea></div>
-<p class="gr-privacy">Please submit only an honest review of a tour you have taken. For now, this demo stores reviews only in this browser and device.</p>
-<p class="gr-form-status" hidden="" id="awanReviewFormStatus" role="status"></p>
-<button class="gr-submit" type="submit">SUBMIT REVIEW</button>
-</form>
-</div>
-</div>
-<script>
-(function(){
-  function run(){
-    try {
-(function(){
-  const root=document.getElementById('awanGuestReviews');
-  const modal=document.getElementById('awanReviewModal');
-  if(!root||!modal||root.dataset.initialized==='true')return;
-  root.dataset.initialized='true';
-  const slidesBox=document.getElementById('awanReviewSlides');
-  const dotsBox=document.getElementById('awanReviewDots');
-  const form=document.getElementById('awanReviewForm');
-  const ratingInput=document.getElementById('awanReviewRatingValue');
-  const ratingButtons=Array.from(document.querySelectorAll('#awanReviewRating [data-rating]'));
-  let current=0,timer=null,reviews=[];
-  const storageKey='awanTrekkingGuestReviews_v1';
-  const escapeHtml=value=>String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-  function loadReviews(){try{const v=JSON.parse(localStorage.getItem(storageKey)||'[]');reviews=Array.isArray(v)?v.filter(x=>x&&typeof x.name==='string'&&typeof x.review==='string'&&Number(x.rating)>=1&&Number(x.rating)<=5):[]}catch(e){reviews=[]}}
-  function stars(n){return '<span aria-label="'+n+' out of 5 stars">'+('★'.repeat(n))+('<span style="color:#66675F">'+('★'.repeat(5-n))+'</span>')+'</span>'}
-  function render(){
-    const oldIndex=current;
-    if(!reviews.length){slidesBox.innerHTML='<article class="gr-slide gr-active gr-empty"><div class="gr-stars" aria-label="No rating yet">☆☆☆☆☆</div><h3 class="gr-review-title">Be the First to Share Your Experience</h3><p class="gr-review-text">There are no guest reviews here yet. If you have joined one of our tours, you can share your feedback using the button below.</p><div class="gr-review-meta"><div class="gr-avatar" aria-hidden="true">AT</div><div><div class="gr-name">AWAN TREKKING</div><div class="gr-tour">Guest review section</div></div></div></article>';dotsBox.innerHTML='';current=0;return;}
-    slidesBox.innerHTML=reviews.map((r,i)=>'<article class="gr-slide'+(i===Math.min(oldIndex,reviews.length-1)?' gr-active':'')+'" data-review-index="'+i+'"><div class="gr-stars">'+stars(Number(r.rating))+'</div><h3 class="gr-review-title">Guest Experience</h3><p class="gr-review-text">“'+escapeHtml(r.review)+'”</p><div class="gr-review-meta"><div class="gr-avatar" aria-hidden="true">'+escapeHtml((r.name.trim().charAt(0)||'G').toUpperCase())+'</div><div><div class="gr-name">'+escapeHtml(r.name)+'</div><div class="gr-tour">'+escapeHtml(r.tour)+' · Submitted review</div></div></div></article>').join('');
-    current=Math.min(oldIndex,reviews.length-1);const nodes=Array.from(slidesBox.querySelectorAll('.gr-slide'));nodes.forEach((el,i)=>{el.classList.toggle('gr-active',i===current);el.style.display=i===current?'flex':'none'});
-    dotsBox.innerHTML=reviews.map((r,i)=>'<button class="gr-dot" type="button" data-review-dot="'+i+'" aria-label="Show review '+(i+1)+'" aria-current="'+(i===current?'true':'false')+'"></button>').join('');
-  }
-  function show(index){const nodes=Array.from(slidesBox.querySelectorAll('.gr-slide'));if(!nodes.length)return;current=(index+nodes.length)%nodes.length;nodes.forEach((el,i)=>{el.classList.toggle('gr-active',i===current);el.style.display=i===current?'flex':'none'});Array.from(dotsBox.querySelectorAll('.gr-dot')).forEach((dot,i)=>dot.setAttribute('aria-current',i===current?'true':'false'))}
-  function start(){if(timer)clearInterval(timer);timer=setInterval(()=>{if(reviews.length>1)show(current+1)},5000)}
-  function openModal(){modal.classList.add('gr-modal-open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';setTimeout(()=>document.getElementById('awanReviewName').focus(),30)}
-  function closeModal(){modal.classList.remove('gr-modal-open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';document.getElementById('awanWriteReviewBtn').focus()}
-  function setRating(n){ratingInput.value=String(n);ratingButtons.forEach(btn=>btn.setAttribute('aria-pressed',Number(btn.dataset.rating)<=n?'true':'false'))}
-  document.getElementById('awanWriteReviewBtn').addEventListener('click',openModal);
-  document.getElementById('awanReviewCloseBtn').addEventListener('click',closeModal);
-  modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('gr-modal-open'))closeModal()});
-  document.getElementById('awanReviewInfoBtn').addEventListener('click',()=>alert((window.AwanLanguage&&window.AwanLanguage.t)?window.AwanLanguage.t('Guest reviews are saved only in this browser on this device in this demo. They are not sent to AWAN TREKKING or visible to other visitors unless a shared storage service is added.'):'Guest reviews are saved only in this browser on this device in this demo. They are not sent to AWAN TREKKING or visible to other visitors unless a shared storage service is added.'));
-  ratingButtons.forEach(btn=>btn.addEventListener('click',()=>setRating(Number(btn.dataset.rating))));
-  dotsBox.addEventListener('click',e=>{const dot=e.target.closest('[data-review-dot]');if(dot){show(Number(dot.dataset.reviewDot));start()}});
-  slidesBox.addEventListener('mouseenter',()=>{if(timer)clearInterval(timer)});slidesBox.addEventListener('mouseleave',start);
-  form.addEventListener('submit',e=>{e.preventDefault();const name=document.getElementById('awanReviewName').value.trim(),tour=document.getElementById('awanReviewTour').value,review=document.getElementById('awanReviewText').value.trim(),rating=Number(ratingInput.value),status=document.getElementById('awanReviewFormStatus');if(!name||!review||rating<1||rating>5){status.hidden=false;status.textContent='Please complete your name, rating, and review.';return}const item={name,tour,review,rating,date:new Date().toISOString()};reviews.unshift(item);try{localStorage.setItem(storageKey,JSON.stringify(reviews));status.hidden=false;status.textContent='Thank you. Your review has been added on this browser only.';render();start();setTimeout(()=>{closeModal();form.reset();setRating(5);status.hidden=true;status.textContent='';show(0)},850)}catch(err){reviews.shift();status.hidden=false;status.textContent='This browser could not save the review. Please check browser storage settings and try again.'}});
-  loadReviews();render();start();
-})();
-    } catch (error) { console.error('AWAN TREKKING Product 1 script 7 error:', error); }
-  }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', run, { once: true });
-  } else {
-    run();
-  }
-})();
-</script>
 <style>
 .awan-final-booking{padding:20px 0 28px;color:#F5F2E9;scroll-margin-top:24px}
 .awan-final-booking-inner{position:relative;isolation:isolate;overflow:hidden;max-width:960px;margin:0 auto;padding:clamp(28px,5vw,48px) clamp(20px,5vw,48px);text-align:center;background:linear-gradient(135deg,#30322D 0%,#242520 58%,#191A18 100%);border:1px solid rgba(227,180,91,.62);border-radius:24px;box-shadow:0 16px 42px rgba(0,0,0,.22)}
@@ -1102,26 +1037,17 @@
 })();
 </script>
 <section aria-labelledby="awanGuestReviewsTitle" class="wrap" id="awanGuestReviews">
+<style>#awanGuestReviews a.gr-btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:.4em}</style>
 <div class="gr-shell">
 <header class="gr-head">
 <p class="gr-eyebrow">YOUR EXPERIENCE MATTERS</p>
 <h2 id="awanGuestReviewsTitle">Guest Reviews</h2>
 <p class="gr-intro">Share your experience with AWAN TREKKING and help future adventurers plan their journey.</p>
 </header>
-<div aria-live="polite" class="gr-window" id="awanReviewSlides">
-<article class="gr-slide gr-active gr-empty" data-empty-slide="">
-<div aria-label="No rating yet" class="gr-stars">☆☆☆☆☆</div>
-<h3 class="gr-review-title">Be the First to Share Your Experience</h3>
-<p class="gr-review-text">There are no guest reviews here yet. If you have joined one of our tours, you can share your feedback using the button below.</p>
-<div class="gr-review-meta"><div aria-hidden="true" class="gr-avatar">AT</div><div><div class="gr-name">AWAN TREKKING</div><div class="gr-tour">Guest review section</div></div></div>
-</article>
-</div>
-<div aria-label="Review slides" class="gr-controls" id="awanReviewDots"></div>
 <div class="gr-actions">
-<button class="gr-btn gr-btn-primary" id="awanWriteReviewBtn" type="button">✎   WRITE A REVIEW</button>
-<button class="gr-btn gr-btn-secondary" id="awanReviewInfoBtn" type="button">HOW REVIEWS WORK</button>
+<a class="gr-btn gr-btn-primary" href="https://maps.app.goo.gl/84XLF4TnvhoMFqds5?g_st=ic" rel="noopener noreferrer" target="_blank"><span aria-hidden="true">✎</span> <span>Write a Google Review</span></a>
+<a class="gr-btn gr-btn-secondary" href="https://maps.app.goo.gl/akhWBcq9QMfYTgBYA?g_st=ic" rel="noopener noreferrer" target="_blank"><span>Read Our Google Reviews</span></a>
 </div>
-<p class="gr-note" id="awanReviewNotice">Reviews submitted here are saved in this browser on this device. They are not automatically sent to AWAN TREKKING or shared with other visitors.</p>
 </div>
 </section>
 <section aria-labelledby="baturLocationTitle" class="batur-location wrap" id="locationPickup">
@@ -1268,7 +1194,7 @@ body.booking-mode> :not(#bookingPage){display:none!important}body.booking-mode #
   Array.from(grid.querySelectorAll('label')).forEach(function(l){if(/coffee plantation/i.test(l.textContent||''))l.remove();});
   if(!document.getElementById('awanStopoverSection')){
    var s=document.createElement('section');s.id='awanStopoverSection';s.className='awan-stopover-section';
-   s.innerHTML='<h3>Kunjungan Perhentian (Gratis)</h3><p class="awan-note">Pilih maksimal 1 kunjungan perhentian (opsional).</p><div class="awan-stopover-grid"><label class="awan-stopover-card is-selected"><input type="radio" name="awanFreeStopover" value="Tanpa perhentian" checked><span class="awan-stopover-copy"><strong>Tanpa Perhentian</strong><small>Tidak ada perhentian tambahan</small></span></label><label class="awan-stopover-card"><input type="radio" name="awanFreeStopover" value="Coffee Plantation"><img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=700&q=75" alt="Coffee Plantation" loading="lazy"><span class="awan-stopover-copy"><strong>Coffee Plantation</strong><small>FREE</small></span></label><label class="awan-stopover-card"><input type="radio" name="awanFreeStopover" value="Rice Terrace"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=700&q=75" alt="Rice Terrace" loading="lazy"><span class="awan-stopover-copy"><strong>Rice Terrace</strong><small>FREE</small></span></label></div>';
+   s.innerHTML='<h3>Kunjungan Perhentian (Gratis)</h3><p class="awan-note">Pilih maksimal 1 kunjungan perhentian (opsional).</p><div class="awan-stopover-grid"><label class="awan-stopover-card is-selected"><input type="radio" name="awanFreeStopover" value="Tanpa perhentian" checked><span class="awan-stopover-copy"><strong>Tanpa Perhentian</strong><small>Tidak ada perhentian tambahan</small></span></label><label class="awan-stopover-card"><input type="radio" name="awanFreeStopover" value="Coffee Plantation"><img src="images/guests-relaxing-in-a-lush-tropical-coffee-plantation-setting.webp" alt="Coffee Plantation" loading="lazy"><span class="awan-stopover-copy"><strong>Coffee Plantation</strong><small>FREE</small></span></label><label class="awan-stopover-card"><input type="radio" name="awanFreeStopover" value="Rice Terrace"><img src="images/guest-walking-through-lush-tegallalang-rice-terraces-in-warm-mor.webp" alt="Rice Terrace" loading="lazy"><span class="awan-stopover-copy"><strong>Rice Terrace</strong><small>FREE</small></span></label></div>';
    activity.parentElement.insertBefore(s,activity);
   }
   /* activities stay multi-select checkboxes */
@@ -1895,6 +1821,8 @@ html body #instant-calculator #calcActivitiesWrap :is(.calc-extra-info,.awan-sto
 ["Is this a private tour?", "Apakah ini tur privat?", "S’agit-il d’une excursion privée ?", "Ist das eine private Tour?", "È un tour privato?", "Это частный тур?"],
 ["Yes. Your trek is arranged as a private tour with your own group and private guide, with no shared trekking groups.", "Ya. Trekking Anda diatur sebagai tur privat dengan rombongan Anda sendiri dan pemandu privat, tanpa bergabung dengan kelompok lain.", "Oui. Votre trek est organisé en excursion privée avec votre propre groupe et un guide privé, sans regroupement.", "Ja. Ihr Trekking wird als private Tour mit Ihrer eigenen Gruppe und einem privaten Guide durchgeführt, ohne gemeinsame Gruppen.", "Sì. Il trekking è organizzato come tour privato con il tuo gruppo e una guida privata, senza gruppi condivisi.", "Да. Треккинг проходит как частный тур только для вашей группы с личным гидом, без присоединения других групп."],
 ["EXPLORE MORE OF BALI", "JELAJAHI BALI LEBIH JAUH", "DÉCOUVREZ PLUS DE BALI", "ENTDECKEN SIE MEHR VON BALI", "ESPLORA ALTRO DI BALI", "ОТКРОЙТЕ БАЛИ ЕЩЁ БОЛЬШЕ"],
+["Write a Google Review","Tulis Ulasan Google","Écrire un avis Google","Google-Bewertung schreiben","Scrivi una recensione su Google","Написать отзыв в Google"],
+["Read Our Google Reviews","Baca Ulasan Google Kami","Lire nos avis Google","Unsere Google-Bewertungen lesen","Leggi le nostre recensioni Google","Читать наши отзывы в Google"],
 ["YOUR EXPERIENCE MATTERS", "PENGALAMAN ANDA BERARTI", "VOTRE EXPÉRIENCE COMPTE", "IHRE ERFAHRUNG ZÄHLT", "LA TUA ESPERIENZA CONTA", "ВАШ ОПЫТ ВАЖЕН"],
 ["HOW REVIEWS WORK", "CARA KERJA ULASAN", "FONCTIONNEMENT DES AVIS", "SO FUNKTIONIEREN BEWERTUNGEN", "COME FUNZIONANO LE RECENSIONI", "КАК РАБОТАЮТ ОТЗЫВЫ"],
 ["YOUR ADVENTURE, STEP BY STEP", "PETUALANGAN ANDA, LANGKAH DEMI LANGKAH", "VOTRE AVENTURE, ÉTAPE PAR ÉTAPE", "IHR ABENTEUER, SCHRITT FÜR SCHRITT", "LA TUA AVVENTURA, PASSO DOPO PASSO", "ВАШЕ ПРИКЛЮЧЕНИЕ ШАГ ЗА ШАГОМ"],
